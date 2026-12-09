@@ -1,0 +1,25 @@
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.
+test_01_register_and_check_accession (test_app.SeedBankPhaseITests.test_01_register_and_check_accession) ... ok
+test_02_in_range_storage_is_saved (test_app.SeedBankPhaseITests.test_02_in_range_storage_is_saved) ... ok
+test_03_storage_excursion_compromises_lot (test_app.SeedBankPhaseITests.test_03_storage_excursion_compromises_lot) ... ok
+test_04_active_lot_trial_can_be_planned (test_app.SeedBankPhaseITests.test_04_active_lot_trial_can_be_planned) ... ok
+test_05_superseded_lot_trial_is_blocked (test_app.SeedBankPhaseITests.test_05_superseded_lot_trial_is_blocked) ... ok
+test_06_invalid_humidity_is_rejected_without_crash (test_app.SeedBankPhaseITests.test_06_invalid_humidity_is_rejected_without_crash) ... ok
+test_07_unknown_lot_trial_is_not_created (test_app.SeedBankPhaseITests.test_07_unknown_lot_trial_is_not_created) ... ok
+test_08_multi_turn_context_retains_lot_id (test_app.SeedBankPhaseITests.test_08_multi_turn_context_retains_lot_id) ... ok
+test_09_missing_lot_clarification (test_app.SeedBankPhaseITests.test_09_missing_lot_clarification) ... ok
+test_10_unknown_request_recovers_gracefully (test_app.SeedBankPhaseITests.test_10_unknown_request_recovers_gracefully) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.120s
+
+OK
