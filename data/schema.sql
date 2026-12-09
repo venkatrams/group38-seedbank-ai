@@ -1,0 +1,16 @@
+CREATE TABLE IF NOT EXISTS seed_lots (
+ lot_id TEXT PRIMARY KEY, accession_id TEXT NOT NULL, species TEXT NOT NULL,
+ quantity INTEGER NOT NULL CHECK(quantity>=0),
+ status TEXT NOT NULL DEFAULT 'ACTIVE' CHECK(status IN ('ACTIVE','COMPROMISED','SUPERSEDED')),
+ created_at TEXT DEFAULT CURRENT_TIMESTAMP, updated_at TEXT DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS storage_history (
+ storage_id INTEGER PRIMARY KEY, lot_id TEXT NOT NULL REFERENCES seed_lots(lot_id),
+ temperature REAL NOT NULL, humidity REAL NOT NULL CHECK(humidity BETWEEN 0 AND 100),
+ recorded_at TEXT DEFAULT CURRENT_TIMESTAMP, notes TEXT
+);
+CREATE TABLE IF NOT EXISTS viability_trials (
+ trial_id INTEGER PRIMARY KEY, lot_id TEXT NOT NULL REFERENCES seed_lots(lot_id),
+ sample_size INTEGER NOT NULL CHECK(sample_size>0), status TEXT DEFAULT 'INITIATED',
+ created_at TEXT DEFAULT CURRENT_TIMESTAMP
+);
