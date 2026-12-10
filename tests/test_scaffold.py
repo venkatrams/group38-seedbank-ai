@@ -10,4 +10,4 @@ class Smoke(unittest.TestCase):
     def test_placeholder(self):
         with connect(':memory:') as db:
             initialize(db)
-            self.assertIn('not implemented',respond('show SL001',new_state(),db))
+            self.assertIn('FAILED: Lot SL001 was not found.', respond('show SL001', new_state(), db))
