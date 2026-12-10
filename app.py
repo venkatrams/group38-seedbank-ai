@@ -249,7 +249,10 @@ def render_app(db_path: str | None = None) -> None:
     )
     init_session_state(st.session_state, welcome=True)
 
-    st.title("Botanical Seed-Bank Accession & Viability-Trial Coordinator")
+   
+    st.title("🌱 SeedKeeper")
+    st.caption("Your intelligent seed-bank assistant")
+    st.caption("Group 38 | BITS Pilani | Conversational AI | Phase I")
     st.info(
         "Synthetic data only. Failed or unsupported requests are reported "
         "explicitly without fabricating success or mutating records."
