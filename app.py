@@ -32,7 +32,7 @@ WELCOME_MESSAGE = (
 SAMPLE_PROMPTS: list[tuple[str, str]] = [
     (
         "Register lot",
-        "register lot SL001 accession ACC-001 species Oryza sativa quantity 200",
+        "register lot SL001 accession ACC-001 species Oryza sativa quantity 200 seeds",
     ),
     ("Get lot", "get lot SL001"),
     (

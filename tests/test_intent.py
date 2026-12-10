@@ -13,7 +13,7 @@ class IntentParsingTests(unittest.TestCase):
             ("show its storage history", "storage_history", {}),
             (
                 "is LOT-001 eligible for a viability trial?",
-                "start_trial",
+                "check_eligibility",
                 {"lot_id": "LOT-001"},
             ),
             ("list trials", "list_trials", {}),
@@ -48,7 +48,7 @@ class IntentParsingTests(unittest.TestCase):
     def test_register_extracts_species_accession_and_quantity(self):
         result = parse(
             "Register lot LOT-003, species: durum wheat, accession: ACC-77, "
-            "quantity: 125 g",
+            "quantity: 125 seeds",
             State(),
         )
         self.assertEqual(

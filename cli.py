@@ -22,7 +22,7 @@ HELP_TEXT = (
     "  exit, quit        Exit the CLI\n"
     "\n"
     "Sample requests (synthetic data only):\n"
-    "  register lot SL001 accession ACC-001 species Oryza sativa quantity 200\n"
+    "  register lot SL001 accession ACC-001 species Oryza sativa quantity 200 seeds\n"
     "  get lot SL001\n"
     "  record storage for SL001 temperature 4.0 humidity 35\n"
     "  update status of SL001 to COMPROMISED\n"

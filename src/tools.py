@@ -351,7 +351,39 @@ def start_trial(db, slots):
     )
 
 
+def check_eligibility(db, slots):
+    lot_id = normalize_lot(slots.get("lot_id"))
+    lot = find_lot(db, lot_id)
+    if lot["status"] != "ACTIVE":
+        raise BusinessError(f"Trial blocked: lot {lot_id} is {lot['status']}.")
+    if db.execute("SELECT 1 FROM storage_history WHERE lot_id=? AND (temperature<? OR temperature>? OR humidity>?)", (lot_id, MIN_TEMP, MAX_TEMP, MAX_HUMIDITY)).fetchone():
+        raise BusinessError("Trial blocked: recorded storage excursion.")
+    sample = positive_integer(slots.get("sample_size", 1), "Sample size")
+    if sample > lot["quantity"]:
+        raise BusinessError("Trial blocked: insufficient seed inventory.")
+    return success(f"Lot {lot_id} is eligible. No trial created; no seeds reserved.")
+
+
+def list_trials(db, slots):
+    lot_id = slots.get("lot_id")
+    if lot_id:
+        lot_id = normalize_lot(lot_id)
+        find_lot(db, lot_id)
+        rows = db.execute("SELECT * FROM viability_trials WHERE lot_id=? ORDER BY trial_id", (lot_id,)).fetchall()
+    else:
+        rows = db.execute("SELECT * FROM viability_trials ORDER BY trial_id").fetchall()
+    lines = [f"Trial {r['trial_id']}: {r['lot_id']}, {r['sample_size']} seeds, {r['status']}" for r in rows]
+    return success(f"Found {len(rows)} trial(s)." + ("\n" + "\n".join(lines) if lines else ""), trials=[dict(r) for r in rows])
+
+
+def help_request(db, slots):
+    return success("Commands: register lot (quantity in seeds), check lot, record storage reading, show storage history, mark lot status, check trial eligibility, start trial, list trials, cancel.")
+
+
 OPERATIONS = {
+    "check_eligibility": check_eligibility,
+    "list_trials": list_trials,
+    "help": help_request,
     "register": register,
     "get_lot": get_lot,
     "record_storage": record_storage,

@@ -33,6 +33,7 @@ _REQUIRED_SLOTS = {
     "storage_history": ("lot_id",),
     "update_status": ("lot_id", "status"),
     "start_trial": ("lot_id", "sample_size"),
+    "check_eligibility": ("lot_id",),
 }
 
 
@@ -137,9 +138,9 @@ def _classify(text: str, lower: str) -> str:
         return "help"
     if re.search(r"\b(?:list|show|all)\s+(?:the\s+)?trials?\b", lower):
         return "list_trials"
-    if any(term in lower for term in ("storage history", "storage log", "readings")):
+    if not re.match(r"^(?:please\s+)?(?:record|log|add|save|enter)\b", lower) and any(term in lower for term in ("storage history", "storage log", "readings")):
         return "storage_history"
-    if re.search(r"\b(?:history|logs?)\b", lower) and "storage" in lower:
+    if not re.match(r"^(?:please\s+)?(?:record|log|add|save|enter)\b", lower) and re.search(r"\b(?:history|logs?)\b", lower) and "storage" in lower:
         return "storage_history"
     if re.search(
         r"\b(?:record|log|add|save|enter)\b.{0,30}\b"
@@ -150,12 +151,14 @@ def _classify(text: str, lower: str) -> str:
         and re.search(r"\b(?:record|log|reading|storage)\b", lower)
     ):
         return "record_storage"
+    if re.match(r"^(?:is|was|what|check|show|tell|does)\b", lower) and re.search(r"\b(?:active|compromised|superseded|status)\b", lower):
+        return "get_lot"
     if re.search(
         r"\b(?:update|change|set|mark)\b.{0,30}"
         r"\b(?:status|active|superseded|compromised)\b",
         lower,
     ) or re.search(
-        r"\b(?:supersed(?:e|ed|ing)|compromis(?:e|ed|ing)|activate)\b", lower
+        r"^(?:please\s+)?(?:supersede|compromise|activate)\b", lower
     ):
         return "update_status"
     if re.search(
@@ -163,6 +166,8 @@ def _classify(text: str, lower: str) -> str:
         lower,
     ) or "register lot" in lower:
         return "register"
+    if re.search(r"\b(?:trial|viability)\b", lower) and re.search(r"\b(?:eligible|eligibility|can i|check|could i|should i)\b", lower):
+        return "check_eligibility"
     if re.search(r"\b(?:trial|viability)\b", lower) and re.search(
         r"\b(?:plan|create|start|eligible|eligibility|schedule|can i|check)\b",
         lower,
@@ -207,7 +212,7 @@ def _pending_answer(
         if number:
             entities[slot] = _number(number.group(1))
     elif slot == "species" and re.fullmatch(
-        r"[A-Za-z][A-Za-z0-9 .'-]*", answer
+        r"[A-Z][a-z]+ [a-z][a-z-]+", answer
     ):
         entities[slot] = answer
 
@@ -219,6 +224,12 @@ def parse(text: str, state: State) -> Intent:
         return Intent("unknown")
 
     lower = message.lower()
+    if lower.rstrip(".!?") in {"cancel", "cancel request", "never mind", "nevermind"}:
+        return Intent("cancel")
+    if re.search(r"\b(?:do not|don't|never|not)\b", lower):
+        return Intent("unknown")
+    if re.search(r"\d\s*(?:g|grams?|kg|kilograms?|mg|milligrams?|lbs?|pounds?|oz|ounces?)\b", lower):
+        return Intent("invalid_units")
     entities = _entities(message)
 
     if re.match(r"^(?:please\s+)?(?:don't|do not|never|cancel)\b", lower):
@@ -233,15 +244,23 @@ def parse(text: str, state: State) -> Intent:
         r"create|plan|start|schedule|list|tell|find|do|can|what|why|how)\b",
         lower,
     )
+    writes = {"register": "register|add", "record_storage": "record|log|add|save|enter", "update_status": "update|change|set|mark|supersede|compromise|activate", "start_trial": "plan|create|start|schedule"}
+    if name in writes and (not re.match(r"^(?:please\s+)?(?:" + writes[name] + r")\b", lower) or "?" in message):
+        return Intent("unknown")
     if name == "unknown" and not has_action_word:
         _pending_answer(message, pending, entities)
+    followup = False
     if name == "unknown" and pending and entities and not has_action_word:
-        name = pending.name
+        missing = {k for k in _REQUIRED_SLOTS.get(pending.name, ()) if pending.slots.get(k) in (None, "")}
+        entities = {k: v for k, v in entities.items() if k in missing}
+        if entities:
+            name = pending.name
+            followup = True
     if name == "unknown":
         return Intent("unknown")
 
     slots: dict[str, Any] = {}
-    if pending and pending.name == name:
+    if followup and pending and pending.name == name:
         slots.update(pending.slots)
     slots.update(entities)
 
@@ -252,8 +271,13 @@ def parse(text: str, state: State) -> Intent:
         "update_status",
         "start_trial",
         "list_trials",
+        "check_eligibility",
     }:
         if "lot_id" not in slots and state.lot_id:
             slots["lot_id"] = state.lot_id.upper()
 
+    if name == "register":
+        if "quantity" not in slots and "sample_size" in slots:
+            slots["quantity"] = slots["sample_size"]
+        slots.pop("sample_size", None)
     return Intent(name, slots)

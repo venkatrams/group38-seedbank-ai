@@ -11,6 +11,9 @@ REQUIRED_SLOTS = {
     "storage_history": ("lot_id",),
     "update_status": ("lot_id", "status"),
     "start_trial": ("lot_id", "sample_size"),
+    "check_eligibility": ("lot_id",),
+    "list_trials": (),
+    "help": (),
 }
 
 
@@ -43,7 +46,7 @@ def merge_pending(intent: Intent, state: State) -> Intent:
     if state.pending is None:
         return intent
 
-    if intent.name == "unknown" or intent.name == state.pending.name:
+    if intent.name == "unknown":
         slots = {**state.pending.slots, **intent.slots}
         return Intent(state.pending.name, slots)
 
@@ -53,6 +56,12 @@ def merge_pending(intent: Intent, state: State) -> Intent:
 def respond(text: str, state: State, db) -> str:
     try:
         intent = parse(text, state)
+
+        if intent.name == "cancel":
+            state.pending = None
+            return "Pending request cancelled. No database changes."
+        if intent.name == "invalid_units":
+            return "FAILED: Use individual seed counts, not weight units."
 
         # Handle unsupported input
         if intent.name == "unknown":
