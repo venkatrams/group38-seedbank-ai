@@ -31,7 +31,7 @@ Phase I integration was a collaborative Group 38 effort, combining all four memb
 |---|---|
 | Venkatram Sunkara | 2025AA05546 |
 | Shivanjali | 2025AA05536 |
-| Raghav | 2025AA05984 |
+| Raghavendra | 2025AA05984 |
 | Nedunuri Satya Sai Prabhakara Kameswar | 2025AA05450 |
 
 System integration, troubleshooting and validation are collective team contributions.
