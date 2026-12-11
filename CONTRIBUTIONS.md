@@ -6,7 +6,7 @@ Git evidence through 11 December 2026
 | Member | Technical contribution | Commit evidence | Video / signature verification |
 |---|---|---|---|
 | Venkatram Sunkara | Project scaffolding, system architecture, orchestration (respond, apply_context, merge_pending), database integration, backend adaptation (execute, start_trial), transactional safeguards, automated testing, shared integration, branding and technical documentation. | af03cca, 4581180, 2ca910a, 76d463d, dbe94fb, dfdc55f, 3d57bfa, d572b1d | 00:00–03:42; 16:01–17:26. VenkatRam S / 2026-12-11 |
-| Shivanjali | Original reference backend: register_lot, record_storage, trial_block_reason, create_trial and reference tests. | 2ca910a (import by Venkat), 72e84f0 (reference notebook merge); e96890e (reported in contribution report, provenance to be verified) | 11:57–16:01. Shivanjali T / 2026-12-11 |
+| Shivanjali | Original reference backend: register_lot, record_storage, trial_reason, plan_trial and reference tests. | 2ca910a (import by Venkat), 72e84f0 (reference notebook merge); e96890e (reported in contribution report, provenance to be verified) | 11:57–16:01. Shivanjali T / 2026-12-11 |
 | Raghavendra V | app.py, cli.py, src/memory.py, tests/test_memory.py; render_app, submit_prompt, SessionMemory, run_turn. | 48b79a6, aa4b768 | 07:46–11:57. Raghavendra V / 2026-12-11 |
 | Nedunuri Satya Sai Prabhakara Kameswar | Intent classification, entity and slot extraction, src/intent.py, tests/test_intent.py; parse, _entities, _classify; Prayogshala execution evidence and video link documentation. | ea4699d, 0a8e978, 9781cd4, 44a8c67 | 03:42–07:46. N S S P Kameswar / 2026-12-11 |
 
