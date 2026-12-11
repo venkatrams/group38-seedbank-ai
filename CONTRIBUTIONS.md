@@ -24,7 +24,8 @@ Git evidence through 11 December 2026
 
 - Developed the original reference backend for seed-lot registration, storage history and viability-trial eligibility.
 - Implemented reference business rules and supporting tests.
-- Individual technical challenge and resolution require member confirmation.
+- Technical Challenge : Enforcing seed-lot eligibility and inventory constraints while maintaining consistent storage and viability-trial records.
+  Resolution : Implemented backend validation through register_lot, register_storage, trial_reason and plan_trial to maintain data integrity and prevent invalid viability-trial creation.
 
 ### Raghavendra V
 
