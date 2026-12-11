@@ -16,7 +16,7 @@ Limitations: pattern-based NLP, illustrative thresholds, no authentication, no a
 ## Team ownership
 - Venkatram Sunkara: Scaffold; orchestration (respond, apply_context, merge_pending); backend adaptation (execute, start_trial); shared integration, safety, branding and evidence. (af03cca, 4581180, 2ca910a, 76d463d, dbe94fb, dfdc55f, 3d57bfa, d572b1d).
 - Shivanjali: Original reference backend: register_lot, record_storage, trial_block_reason, create_trial; reference tests. (2ca910a (import by Venkat; original author commit pending)).
-- Raghav: app.py, cli.py, src/memory.py, tests/test_memory.py; render_app, submit_prompt, SessionMemory, run_turn. (48b79a6).
+- Raghavendra: app.py, cli.py, src/memory.py, tests/test_memory.py; render_app, submit_prompt, SessionMemory, run_turn. (48b79a6).
 - NEDUNURI SATYA SAI PRABHAKARA KAMESWAR: src/intent.py, tests/test_intent (later renamed .py); parse, _entities, _classify. (ea4699d, 0a8e978).
 See CONTRIBUTIONS.md for pending member verification.
 
