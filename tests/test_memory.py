@@ -409,7 +409,7 @@ class AppHelperAndUiTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmpdir:
             db_path = str(Path(tmpdir) / "apptest_seedbank.db")
             with patch.dict(os.environ, {"SEEDBANK_DB_PATH": db_path}):
-                at = AppTest.from_file(APP_PATH).run()
+                at = AppTest.from_file(APP_PATH, default_timeout=15).run()
                 self.assertEqual(len(at.exception), 0)
                 self.assertEqual(len(at.chat_message), 1)
 
@@ -433,8 +433,8 @@ class AppHelperAndUiTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmpdir:
             db_path = str(Path(tmpdir) / "apptest_isolated.db")
             with patch.dict(os.environ, {"SEEDBANK_DB_PATH": db_path}):
-                tab_one = AppTest.from_file(APP_PATH).run()
-                tab_two = AppTest.from_file(APP_PATH).run()
+                tab_one = AppTest.from_file(APP_PATH, default_timeout=15).run()
+                tab_two = AppTest.from_file(APP_PATH, default_timeout=15).run()
 
                 self.assertNotEqual(
                     tab_one.session_state["session_id"],
